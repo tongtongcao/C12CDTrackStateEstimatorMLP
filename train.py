@@ -168,7 +168,7 @@ def main():
     val_targets = targets_all[val_idx]
 
     # Paths
-    norm_stats_out_path = os.path.join(outDir, "norm_stats.json")
+    norm_stats_out_path = (Path(outDir), f"norm_stats_{end_name}.json")
     BASE_DIR = Path(__file__).resolve().parent
     NETS_DIR = BASE_DIR / "nets"
 
@@ -177,7 +177,7 @@ def main():
         stats_path = (
             Path(args.norm_file).expanduser().resolve()
             if args.norm_file is not None
-            else NETS_DIR / "norm_stats.json"
+            else NETS_DIR / "norm_stats_default.json"
         )
         print(f"Loading normalization stats from: {stats_path}")
 
@@ -365,15 +365,13 @@ def main():
         print(f"Saved model to: {model_path}")
 
     # Load model
-    BASE_DIR = Path(__file__).resolve().parent
-
     if doTraining:
         model_file = (Path(outDir) / f"track_state_mlp_{end_name}.pt")
     else:
         model_file = (
             Path(args.model_file).expanduser().resolve()
             if args.model_file is not None
-            else BASE_DIR / "nets" / "track_state_mlp_default.pt"
+            else NETS_DIR / "track_state_mlp_default.pt"
         )
 
     model_file = model_file.resolve()
