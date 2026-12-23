@@ -3,7 +3,6 @@ lightning_logs
 .idea
 target
 outputs
-clustersTracks_108features.csv
-clustersTracks.csv
+crossesTracks.csv
 
 
