@@ -168,7 +168,7 @@ def main():
     val_targets = targets_all[val_idx]
 
     # Paths
-    norm_stats_out_path = (Path(outDir), f"norm_stats_{end_name}.json")
+    norm_stats_out_path = Path(outDir) / f"norm_stats_{end_name}.json"
     BASE_DIR = Path(__file__).resolve().parent
     NETS_DIR = BASE_DIR / "nets"
 
@@ -222,7 +222,7 @@ def main():
                     norm_stats[f"in_std_{i}"] = float(std)
 
                 # Layer normalization
-                norm_stats[f"in_mean_{start + 3}"] = 1.0
+                norm_stats[f"in_mean_{start + 3}"] = 5.0
                 norm_stats[f"in_std_{start + 3}"] = 8.0
             else:
                 start = 3*5 + (layer-3) * 4
@@ -251,7 +251,7 @@ def main():
                     norm_stats[f"in_std_{i}"] = float(std)
 
                 # Layer normalization
-                norm_stats[f"in_mean_{start + 2}"] = 1.0
+                norm_stats[f"in_mean_{start + 2}"] = 5.0
                 norm_stats[f"in_std_{start + 2}"] = 8.0
 
             # Mask itself is NOT normalized
